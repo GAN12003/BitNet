@@ -9,7 +9,7 @@
     #define COL_BLOCK_SIZE 32
     #define PARALLEL_SIZE 8
 #endif // ACT_PARALLEL
-#elif defined(__ARM_NEON)
+#elif defined(__ARM_NEON) || defined(__ARM_NEON__)
 #if defined(__ARM_FEATURE_DOTPROD)
 #if defined(ACT_PARALLEL)
     #define ROW_BLOCK_SIZE 8
@@ -31,5 +31,11 @@
     #define PARALLEL_SIZE 4
 #endif // ACT_PARALLEL
 #endif // __ARM_FEATURE_DOTPROD
-#endif // __AVX__
+#endif // outer if: x86 vs ARM NEON
+
+#ifndef PARALLEL_SIZE
+#define ROW_BLOCK_SIZE 8
+#define COL_BLOCK_SIZE 256
+#define PARALLEL_SIZE 4
+#endif
 
